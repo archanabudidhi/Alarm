@@ -1,0 +1,362 @@
+/* ✅ Base Layout */
+body {
+  margin: 0;
+  padding: 0;
+  background: radial-gradient(1200px 600px at 20% 10%, rgba(56,189,248,0.10), transparent 60%),
+              radial-gradient(900px 500px at 80% 0%, rgba(99,102,241,0.10), transparent 60%),
+              linear-gradient(180deg, #0B1020 0%, #0F172A 100%);
+  background-attachment: fixed;
+  font-family: 'Inter', sans-serif;
+  color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* Theme variants via data-theme on html */
+:root[data-theme="dark"] {
+  --bg-1: #0B1020;
+  --bg-2: #0F172A;
+  --accent-1: #38BDF8;
+  --accent-2: #A78BFA;
+  --accent-3: #0ea5e9;
+  --accent-1-25: rgba(56,189,248,0.25);
+}
+
+:root[data-theme="midnight"] {
+  --bg-1: #0a0a1a;
+  --bg-2: #12122a;
+  --accent-1: #60a5fa;
+  --accent-2: #a78bfa;
+  --accent-3: #3b82f6;
+  --accent-1-25: rgba(96,165,250,0.25);
+}
+
+:root[data-theme="ocean"] {
+  --bg-1: #061b28;
+  --bg-2: #0b2a3b;
+  --accent-1: #22d3ee;
+  --accent-2: #34d399;
+  --accent-3: #06b6d4;
+  --accent-1-25: rgba(34,211,238,0.25);
+}
+
+:root[data-theme="sunrise"] {
+  --bg-1: #1b1020;
+  --bg-2: #2a172f;
+  --accent-1: #f472b6;
+  --accent-2: #f59e0b;
+  --accent-3: #fb7185;
+  --accent-1-25: rgba(244,114,182,0.25);
+}
+
+:root[data-theme="candy"] {
+  --bg-1: #140914;
+  --bg-2: #1f0e2a;
+  --accent-1: #ff6bcb;
+  --accent-2: #ffc371;
+  --accent-3: #ff9a9e;
+  --accent-1-25: rgba(255,107,203,0.25);
+}
+
+:root[data-theme="aurora"] {
+  --bg-1: #06161e;
+  --bg-2: #0b2230;
+  --accent-1: #7dd3fc;
+  --accent-2: #86efac;
+  --accent-3: #5eead4;
+  --accent-1-25: rgba(125,211,252,0.25);
+}
+
+:root[data-theme="neon"] {
+  --bg-1: #030014;
+  --bg-2: #060227;
+  --accent-1: #00ffdd;
+  --accent-2: #ff00ff;
+  --accent-3: #00e5ff;
+  --accent-1-25: rgba(0,255,221,0.25);
+}
+
+html[data-theme] body {
+  background: radial-gradient(1200px 600px at 20% 10%, rgba(56,189,248,0.10), transparent 60%),
+              radial-gradient(900px 500px at 80% 0%, rgba(99,102,241,0.10), transparent 60%),
+              linear-gradient(180deg, var(--bg-1) 0%, var(--bg-2) 100%);
+}
+
+/* ✅ Header with Image Beside Title */
+.brand-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 20px;
+  margin-bottom: 10px;
+  justify-content: center;
+}
+
+.theme-toggle {
+  margin-left: auto;
+  background: linear-gradient(180deg, var(--accent-2, #f8fafc), var(--accent-1, #e2e8f0));
+  color: #0f172a;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 12px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(148,163,184,0.25);
+}
+
+.theme-toggle:hover { filter: brightness(1.05); }
+
+.brand-photo {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--accent-1, #38BDF8);
+  box-shadow: 0 4px 12px rgba(56, 189, 248, 0.3);
+  transition: transform 0.3s ease;
+}
+
+.brand-photo:hover {
+  transform: scale(1.05);
+}
+
+.brand-text {
+  text-align: left;
+}
+
+.brand-title {
+  font-size: 22px;
+  margin: 0;
+  font-weight: 800;
+  background: linear-gradient(90deg, var(--accent-1, #38BDF8), var(--accent-2, #A78BFA));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.brand-sub {
+  margin: 0;
+  color: #CBD5E1;
+  font-size: 14px;
+}
+
+/* ✅ Main Container for Alarm UI */
+.container {
+  width: 90%;
+  max-width: 450px;
+  text-align: center;
+  padding-bottom: 24px;
+}
+
+/* ✅ Live Clock */
+.live-clock {
+  font-size: 40px;
+  margin-bottom: 20px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 2px 12px var(--accent-1-25, rgba(56,189,248,0.25));
+}
+
+.next-alarm { text-align: left; margin: 6px 0 18px 0; }
+.next-alarm-text { color: #cbd5e1; font-size: 14px; margin-bottom: 8px; }
+.progress { height: 6px; background: rgba(148,163,184,0.18); border-radius: 999px; overflow: hidden; }
+.progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent-1, #22d3ee), var(--accent-2, #a78bfa)); transition: width 0.3s ease; }
+
+/* ✅ Alarm Card Styling */
+.alarm-card {
+  background: linear-gradient(180deg, rgba(30,41,59,0.85), rgba(15,23,42,0.75));
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(2,8,23,0.65), inset 0 1px 0 rgba(255,255,255,0.05);
+  border: 1px solid rgba(148,163,184,0.15);
+  backdrop-filter: blur(8px);
+  transform: perspective(600px) rotateX(0deg) rotateY(0deg);
+  transition: transform 0.15s ease;
+}
+
+/* ✅ Labels & Inputs */
+label {
+  display: block;
+  margin-top: 15px;
+  margin-bottom: 5px;
+  text-align: left;
+  color: #CBD5E1;
+}
+
+input[type="text"],
+input[type="file"],
+input[type="number"],
+select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid rgba(148,163,184,0.2);
+  border-radius: 8px;
+  margin-bottom: 10px;
+  font-size: 16px;
+  background: rgba(2,6,23,0.35);
+  color: #E2E8F0;
+  outline: none;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease, transform 0.05s ease;
+}
+
+input[type="text"]:focus,
+input[type="file"]:focus,
+input[type="number"]:focus,
+select:focus {
+  border-color: var(--accent-1, #38BDF8);
+  box-shadow: 0 0 0 3px var(--accent-1-25, rgba(56,189,248,0.25));
+}
+
+input[type="number"] {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* ✅ Time row (HH : MM AM/PM) */
+.time-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr 1fr;
+  gap: 8px;
+  align-items: center;
+}
+
+.time-row .colon {
+  font-weight: 700;
+  color: #94A3B8;
+}
+
+/* ✅ Button Section */
+.buttons {
+  margin-top: 10px;
+}
+
+button {
+  background: linear-gradient(180deg, var(--accent-1, #38BDF8), var(--accent-3, #0ea5e9));
+  color: #061423;
+  font-weight: 700;
+  border: none;
+  padding: 10px 16px;
+  margin: 6px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.08s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  box-shadow: 0 6px 16px var(--accent-1-25, rgba(14,165,233,0.35));
+}
+
+button:hover {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+}
+
+button:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 10px rgba(14,165,233,0.35);
+}
+
+/* ✅ Alarm Status Message */
+#status {
+  margin-top: 20px;
+  font-weight: bold;
+  color: #FACC15;
+}
+
+/* ✅ Hide Default Audio Controls */
+audio {
+  display: none;
+}
+
+/* ✅ Scheduled Alarms List */
+.alarms-section {
+  margin-top: 20px;
+}
+
+.alarms-heading {
+  font-size: 16px;
+  color: #94A3B8;
+  text-align: left;
+  margin: 10px 0 8px 0;
+}
+
+.alarms-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.alarms-list li {
+  position: relative;
+  background: linear-gradient(180deg, rgba(2,6,23,0.65), rgba(15,23,42,0.65));
+  border: 1px solid rgba(148,163,184,0.18);
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  overflow: hidden;
+}
+
+.alarms-list li::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 4px;
+  background: linear-gradient(180deg, var(--accent-1, #38BDF8), var(--accent-2, #A78BFA));
+}
+
+.alarm-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.alarm-title {
+  font-weight: 600;
+}
+
+.alarm-time {
+  color: #94A3B8;
+  font-size: 14px;
+}
+
+.alarm-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.tag {
+  background: #1f2937;
+  color: #cbd5e1;
+  border: 1px solid #374151;
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+.ringing {
+  border-color: #f59e0b !important;
+  box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.25), 0 0 24px rgba(245,158,11,0.25);
+  animation: pulseGlow 1.2s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+  0% { box-shadow: 0 0 0 2px rgba(245,158,11,0.25), 0 0 8px rgba(245,158,11,0.10); }
+  50% { box-shadow: 0 0 0 4px rgba(245,158,11,0.35), 0 0 24px rgba(245,158,11,0.35); }
+  100% { box-shadow: 0 0 0 2px rgba(245,158,11,0.25), 0 0 8px rgba(245,158,11,0.10); }
+}
+
+/* ✅ Responsive tweaks */
+@media (max-width: 420px) {
+  .live-clock { font-size: 32px; }
+  .brand-title { font-size: 20px; }
+}

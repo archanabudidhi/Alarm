@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Clock by Archana</title>
+    <link rel="stylesheet" href="style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- ✅ Hero Section -->
+    <!-- ✅ Horizontal Brand Header -->
+    <header class="brand-header">
+        <img src="Archana.jpg" alt="Budidi Archana" class="brand-photo" />
+        <div class="brand-text">
+            <h1 class="brand-title">Clock by Archana</h1>
+            <p class="brand-sub">The cleanest way to rise and shine ⏰</p>
+        </div>
+        <button class="theme-toggle" id="themeToggle" title="Toggle theme">✨</button>
+    </header>
+
+
+    <!-- ✅ Main Alarm App -->
+    <div class="container">
+        <div class="live-clock" id="liveTime">--:--:--</div>
+        <div class="next-alarm">
+            <div id="nextAlarmText" class="next-alarm-text">No upcoming alarms</div>
+            <div class="progress"><div id="nextAlarmProgress" class="progress-bar"></div></div>
+        </div>
+
+        <div class="alarm-card">
+            <label for="alarmTitle">Alarm Title</label>
+            <input type="text" id="alarmTitle" placeholder="e.g., Wake Up Call" />
+
+            <label>Select Time</label>
+            <div class="time-row">
+                <select id="hourSelect" aria-label="Hour"></select>
+                <span class="colon">:</span>
+                <select id="minuteSelect" aria-label="Minute"></select>
+                <select id="ampmSelect" aria-label="AM or PM">
+                    <option value="AM">AM</option>
+                    <option value="PM">PM</option>
+                </select>
+            </div>
+
+            <label for="snoozeMinutes">Snooze (minutes)</label>
+            <input type="number" id="snoozeMinutes" min="1" max="30" value="5" />
+
+            <label for="alarmSoundUpload">Choose Alarm Sound (optional)</label>
+            <input type="file" id="alarmSoundUpload" accept="audio/*" />
+
+            <div class="buttons">
+                <button onclick="addAlarm()">Add Alarm</button>
+                <button onclick="stopAll()">Stop All</button>
+                <button onclick="testSound()">🔊 Test Sound</button>
+            </div>
+
+            <p id="status"></p>
+        </div>
+
+        <div class="alarms-section">
+            <h3 class="alarms-heading">Scheduled Alarms</h3>
+            <ul id="alarmsList" class="alarms-list"></ul>
+        </div>
+
+        <audio id="alarmSound" src="alarm.mp3" preload="auto"></audio>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
